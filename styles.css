@@ -23,6 +23,22 @@
     --era-song: #4682B4;
     --era-ming: #2F4F4F;
 
+    /* 事件类型颜色 */
+    --type-founding: #27ae60;
+    --type-war: #e74c3c;
+    --type-political: #3498db;
+    --type-cultural: #9b59b6;
+    --type-diplomacy: #f39c12;
+    --type-technology: #1abc9c;
+    --type-reform: #e67e22;
+    --type-construction: #95a5a6;
+    --type-rebellion: #c0392b;
+    --type-unification: #2ecc71;
+    --type-death: #7f8c8d;
+    --type-peak: #f1c40f;
+    --type-revival: #16a085;
+    --type-fall: #8e44ad;
+
     /* 间距 */
     --space-xs: 4px;
     --space-sm: 8px;
@@ -216,6 +232,7 @@ body {
     padding: var(--space-xs);
     border-radius: 50%;
     transition: var(--transition-fast);
+    display: none;
 }
 
 .search-clear:hover {
@@ -401,7 +418,7 @@ body {
     gap: var(--space-md);
     margin-bottom: var(--space-xl);
     padding-bottom: var(--space-md);
-    border-bottom: 3px solid var(--secondary);
+    border-bottom: 3px solid var(--era-color, var(--secondary));
 }
 
 .era-icon {
@@ -551,7 +568,7 @@ body {
 }
 
 .dynasty-card.expanded .dynasty-card-content {
-    max-height: 800px;
+    max-height: 1500px;
 }
 
 .dynasty-card-inner {
@@ -586,6 +603,36 @@ body {
 .meta-value {
     font-family: var(--font-serif);
     font-weight: 600;
+    color: var(--text);
+}
+
+/* Famous Emperors */
+.famous-emperors {
+    margin-bottom: var(--space-lg);
+}
+
+.section-sub-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: var(--primary);
+    margin-bottom: var(--space-md);
+}
+
+.emperor-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.emperor-tag {
+    padding: var(--space-xs) var(--space-md);
+    background: linear-gradient(135deg, rgba(218, 165, 32, 0.1) 0%, rgba(196, 30, 58, 0.05) 100%);
+    border: 1px solid var(--gold);
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
     color: var(--text);
 }
 
@@ -632,12 +679,68 @@ body {
     color: var(--text);
 }
 
+/* Achievements Section */
+.achievements-section {
+    margin-bottom: var(--space-lg);
+}
+
+.achievements-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.achievement-item {
+    padding: var(--space-xs) var(--space-md);
+    background: var(--background);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    color: var(--text);
+}
+
+.achievement-item::before {
+    content: '✓ ';
+    color: var(--type-founding);
+    font-weight: bold;
+}
+
+/* Figures Section Inline */
+.figures-section-inline {
+    margin-bottom: var(--space-lg);
+}
+
+.figures-mini-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.figure-mini {
+    padding: var(--space-sm) var(--space-md);
+    background: var(--background);
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--gold);
+}
+
+.figure-mini strong {
+    display: block;
+    color: var(--primary);
+    margin-bottom: 2px;
+}
+
+.figure-mini span {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
 /* Fun Fact */
 .fun-fact {
     background: linear-gradient(135deg, rgba(218, 165, 32, 0.1) 0%, rgba(196, 30, 58, 0.05) 100%);
     border-left: 4px solid var(--gold);
     border-radius: var(--radius-sm);
     padding: var(--space-md);
+    margin-bottom: var(--space-lg);
 }
 
 .fun-fact-header {
@@ -661,6 +764,40 @@ body {
     font-size: 0.95rem;
     color: var(--text);
     line-height: 1.7;
+}
+
+/* Idiom Section */
+.idiom-section {
+    background: linear-gradient(135deg, rgba(155, 89, 182, 0.1) 0%, rgba(142, 68, 173, 0.05) 100%);
+    border-left: 4px solid var(--type-cultural);
+    border-radius: var(--radius-sm);
+    padding: var(--space-md);
+}
+
+.idiom-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-family: var(--font-serif);
+    font-weight: 600;
+    color: var(--type-cultural);
+    margin-bottom: var(--space-sm);
+}
+
+.idiom-content {
+    text-align: center;
+}
+
+.idiom-title {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--primary);
+    margin-bottom: var(--space-xs);
+}
+
+.idiom-desc {
+    font-size: 0.9rem;
+    color: var(--text-light);
 }
 
 /* ===== Figures Section ===== */
@@ -802,6 +939,211 @@ body {
     font-size: 1rem;
     color: var(--text);
     line-height: 1.7;
+}
+
+/* ===== Idiom Cards ===== */
+.idioms-section {
+    padding: var(--space-3xl) var(--space-xl);
+    background: linear-gradient(180deg, rgba(212, 165, 116, 0.2) 0%, transparent 100%);
+}
+
+.idioms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-lg);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.idiom-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    box-shadow: 0 4px 15px var(--shadow);
+    transition: var(--transition-normal);
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.idiom-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.idiom-card.highlight {
+    border: 3px solid var(--type-cultural);
+    box-shadow: 0 0 20px rgba(155, 89, 182, 0.3);
+}
+
+.idiom-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px var(--shadow-strong);
+}
+
+.idiom-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-md);
+    border-bottom: 2px dashed var(--secondary);
+}
+
+.idiom-name {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--type-cultural);
+}
+
+.idiom-era {
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--background);
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+.idiom-story {
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* ===== Battle Cards ===== */
+.battles-section {
+    padding: var(--space-3xl) var(--space-xl);
+    background: var(--white);
+}
+
+.battles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--space-lg);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.battle-card {
+    background: linear-gradient(135deg, var(--background) 0%, var(--white) 100%);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    box-shadow: 0 4px 15px var(--shadow);
+    border-left: 4px solid var(--type-war);
+    transition: var(--transition-normal);
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.battle-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.battle-card.highlight {
+    border-color: var(--accent);
+    box-shadow: 0 0 20px rgba(196, 30, 58, 0.3);
+}
+
+.battle-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px var(--shadow-strong);
+}
+
+.battle-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-md);
+}
+
+.battle-name {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--type-war);
+}
+
+.battle-year {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.battle-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.battle-label {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.battle-parties-text,
+.battle-result-text,
+.battle-location-text {
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+/* ===== Inventions Section ===== */
+.inventions-section {
+    padding: var(--space-3xl) var(--space-xl);
+    background: linear-gradient(180deg, rgba(26, 188, 156, 0.1) 0%, transparent 100%);
+}
+
+.inventions-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-xl);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.invention-category {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    box-shadow: 0 4px 15px var(--shadow);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: var(--transition-slow);
+}
+
+.invention-category.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.invention-category:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px var(--shadow-strong);
+}
+
+.category-title {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--type-technology);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 2px solid var(--type-technology);
+}
+
+.category-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.invention-item {
+    padding: var(--space-sm) var(--space-md);
+    background: linear-gradient(135deg, rgba(26, 188, 156, 0.1) 0%, rgba(26, 188, 156, 0.05) 100%);
+    border-radius: var(--radius-full);
+    font-size: 0.9rem;
+    color: var(--text);
+    border: 1px solid rgba(26, 188, 156, 0.3);
 }
 
 /* ===== Ending Section ===== */
@@ -1034,7 +1376,6 @@ body {
     .hero-decoration,
     .search-container,
     .era-filters,
-    .fun-facts-section,
     .ending-section,
     .footer,
     .dynasty-toggle {
